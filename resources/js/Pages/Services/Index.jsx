@@ -1,224 +1,61 @@
-import { Head } from "@inertiajs/react";
-import Navbar from "@/Components/Website/Navbar";
-import Footer from "@/Components/Website/Footer";
 import { Link } from "@inertiajs/react";
-import {
-    MotionDiv,
-    MotionSection,
-    MotionH1,
-    MotionH2,
-    MotionP,
-    MotionImg,
-    fadeIn,
-    staggerContainer,
-    slideInLeft,
-    slideInRight,
-    scrollReveal,
-    pageTransition,
-} from "@/Components/Website/Animation";
+import ContactBand from "@/Components/Site/ContactBand";
+import Layout from "@/Components/Site/Layout";
+import Photo from "@/Components/Site/Photo";
+import Process from "@/Components/Site/Process";
+import ServiceIcon from "@/Components/Site/ServiceIcon";
+import { agreements, areas, serviceBySlug } from "@/data/services";
 
-export default function Services({ auth }) {
-    const servicesList = [
-        {
-            id: 1,
-            icon: "/images/programming.png",
-            title: "UI/UX Website Design",
-            description:
-                "We create beautiful and functional interfaces that engage users and enhance their online experience. Our design team focuses on user-centered design principles.",
-            features: [
-                "Custom website design",
-                "User experience analysis",
-                "Responsive design implementation",
-                "Interface prototyping",
-                "User testing and feedback",
-            ],
-        },
-        {
-            id: 2,
-            icon: "/images/software.jpg",
-            title: "Digital Marketing",
-            description:
-                "Strategic marketing solutions to grow your online presence and reach your target audience effectively through multiple digital channels.",
-            features: [
-                "Search engine marketing",
-                "Social media campaigns",
-                "Email marketing",
-                "Content marketing strategy",
-                "Analytics and reporting",
-            ],
-        },
-        {
-            id: 3,
-            icon: "/images/fredrick-tendong-HVYepJYeHdQ-unsplash.jpg",
-            title: "DevOps & Maintenance",
-            description:
-                "Continuous integration and reliable maintenance services to ensure your systems run smoothly and efficiently at all times.",
-            features: [
-                "CI/CD pipeline implementation",
-                "Infrastructure as code",
-                "Cloud management",
-                "System monitoring",
-                "24/7 technical support",
-            ],
-        },
-        {
-            id: 4,
-            icon: "/images/ofspace.jpg",
-            title: "SEO Optimization",
-            description:
-                "Improve your search rankings and drive more organic traffic to your website with our comprehensive SEO services.",
-            features: [
-                "Keyword research and analysis",
-                "On-page optimization",
-                "Content strategy",
-                "Link building",
-                "Performance monitoring",
-            ],
-        },
-        {
-            id: 5,
-            icon: "/images/nguyen-dang-hoang-nhu-4-Hx3pGEwt8-unsplash.jpg",
-            title: "Security & Risk Management",
-            description:
-                "Protect your business data and minimize security threats with our comprehensive security solutions and risk assessment services.",
-            features: [
-                "Security audit and assessment",
-                "Vulnerability testing",
-                "Data protection strategies",
-                "Compliance management",
-                "Security training",
-            ],
-        },
-        {
-            id: 6,
-            icon: "/images/christina-wocintechchat-com-rg1y72eKw6o-unsplash.jpg",
-            title: "Cloud Solutions",
-            description:
-                "Leverage the power of cloud computing to scale your business operations efficiently and reduce infrastructure costs.",
-            features: [
-                "Cloud migration",
-                "Cloud architecture design",
-                "AWS/Azure/Google Cloud expertise",
-                "Serverless implementation",
-                "Cloud cost optimization",
-            ],
-        },
-    ];
-
+export default function Services() {
     return (
-        <>
-            <Head title="Services - Apharcad Technologies" />
-            <MotionDiv
-                className="min-h-screen bg-white"
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                variants={pageTransition}
-            >
-                <Navbar auth={auth} />
+        <Layout>
+            <section className="wrap grid items-center gap-x-14 gap-y-9 pt-10 pb-14 md:pt-16 md:pb-20 lg:grid-cols-[1fr_1.15fr]">
+                <div>
+                    <h1 className="title-xl lg:text-[clamp(3.25rem,5vw,4.5rem)]">Websites, apps and the systems behind them</h1>
+                    <p className="lede mt-6 max-w-xl text-ink-soft">We design and build them, host and protect them, and help customers find them. Take one service or hand us the whole project, including a system you already have.</p>
+                    <Link href="/contact?about=project" className="btn btn-primary mt-7">Discuss your project</Link>
+                    <ul className="mt-5 flex flex-wrap gap-x-6">
+                        {areas.map((area) => <li key={area.id}><a href={`#${area.id}`} className="link tap">{area.title}</a></li>)}
+                    </ul>
+                </div>
+                <Photo name="company-planning" alt="Three people at a table look at a business dashboard on a monitor while one takes notes." eager sizes="(min-width: 64rem) 44rem, 92vw" className="h-auto w-full rounded-xl" />
+            </section>
+            {areas.map((area) => (
+                <section key={area.id} id={area.id} className={`tone-fill tone-${area.tone} mb-3`}>
+                    <div className="wrap grid gap-x-12 gap-y-8 py-12 md:py-20 lg:grid-cols-[1fr_1.6fr]">
+                        <h2 className="title-lg">{area.title}</h2>
+                        <div data-reveal="each" className="grid gap-12">
+                            {area.services.map((slug) => {
+                                const service = serviceBySlug[slug];
 
-                {/* Hero Section */}
-                <MotionSection
-                    className="py-20 bg-purple-700 text-white"
-                    variants={fadeIn}
-                >
-                    <div className="container mx-auto px-4 text-center">
-                        <MotionH1
-                            className="text-4xl md:text-5xl font-bold mb-6"
-                            variants={fadeIn}
-                        >
-                            Our Services
-                        </MotionH1>
-                        <MotionP
-                            className="text-xl max-w-3xl mx-auto"
-                            variants={fadeIn}
-                        >
-                            We provide comprehensive IT solutions designed to
-                            help your business succeed in today's digital
-                            landscape.
-                        </MotionP>
-                    </div>
-                </MotionSection>
-
-                {/* Services List */}
-                <MotionSection
-                    className="py-16 bg-white"
-                    initial="initial"
-                    whileInView="animate"
-                    viewport={{ once: true }}
-                    variants={staggerContainer}
-                >
-                    <div className="container mx-auto px-4">
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {servicesList.map((service) => (
-                                <MotionDiv
-                                    key={service.id}
-                                    className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow"
-                                    variants={fadeIn}
-                                >
-                                    <div className="flex items-center mb-4">
-                                        <img
-                                            src={service.icon}
-                                            alt={service.title}
-                                            className="w-16 h-16 object-cover rounded-full mr-4"
-                                        />
-                                        <h3 className="text-xl font-semibold">
-                                            {service.title}
-                                        </h3>
+                                return (
+                                    <div key={slug}>
+                                        <h3 className="title-md flex items-center gap-4"><ServiceIcon name={slug} tile /> {service.title}</h3>
+                                        <p className="lede mt-4 max-w-2xl text-(--on-tone-soft)">{service.text}</p>
+                                        <ul className="mt-4 grid gap-x-8 gap-y-1.5 font-semibold sm:grid-cols-2">
+                                            {service.includes.map(([item]) => <li key={item}>{item}</li>)}
+                                        </ul>
+                                        <Link href={`/services/${slug}`} className="link tap mt-3">More about {service.title}</Link>
                                     </div>
-                                    <p className="text-gray-600 mb-4">
-                                        {service.description}
-                                    </p>
-                                    <h4 className="font-medium text-gray-800 mb-2">
-                                        Key Features:
-                                    </h4>
-                                    <ul className="list-disc pl-5 mb-4 text-gray-600">
-                                        {service.features.map(
-                                            (feature, index) => (
-                                                <li key={index}>{feature}</li>
-                                            ),
-                                        )}
-                                    </ul>
-                                    <Link
-                                        href={`/services/${service.id}`}
-                                        className="inline-block bg-purple-700 text-white px-4 py-2 rounded-sm hover:bg-purple-800 transition"
-                                    >
-                                        Learn More
-                                    </Link>
-                                </MotionDiv>
-                            ))}
+                                );
+                            })}
                         </div>
                     </div>
-                </MotionSection>
-
-                {/* Call to Action */}
-                <MotionSection
-                    className="py-16 bg-gray-100"
-                    variants={scrollReveal}
-                    initial="initial"
-                    whileInView="whileInView"
-                    viewport={{ once: true, margin: "-100px" }}
-                >
-                    <div className="container mx-auto px-4 text-center">
-                        <MotionH2 className="text-3xl font-bold mb-6">
-                            Ready to Transform Your Business?
-                        </MotionH2>
-                        <MotionP className="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
-                            Partner with Apharcad Technologies to leverage our
-                            expertise and take your business to the next level
-                            with our comprehensive IT solutions.
-                        </MotionP>
-                        <Link
-                            href="/contact"
-                            className="inline-block bg-purple-700 text-white px-8 py-3 rounded-md text-lg font-medium hover:bg-purple-800 transition"
-                        >
-                            Contact Us Today
-                        </Link>
-                    </div>
-                </MotionSection>
-
-                <Footer />
-            </MotionDiv>
-        </>
+                </section>
+            ))}
+            <Process />
+            <section className="wrap grid gap-x-12 gap-y-8 py-16 md:py-24 lg:grid-cols-[1fr_2fr]">
+                <h2 className="title-lg text-[clamp(1.75rem,3vw,2.5rem)]">Ask us to put these in writing</h2>
+                <dl className="grid gap-7 sm:grid-cols-3">
+                    {agreements.map(([title, text]) => (
+                        <div key={title}>
+                            <dt className="text-lg font-semibold">{title}</dt>
+                            <dd className="mt-1.5 text-ink-soft">{text}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+            <ContactBand topic="project" title="Describe your project" text="Tell us the problem you want solved, who will use it and when you need it." />
+        </Layout>
     );
 }

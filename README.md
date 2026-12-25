@@ -6,3 +6,22 @@ This is the official website of Apharcad Technologies
 
 Apharcad Technologies is a leading provider of innovative solutions for the digital age. Our mission is to empower individuals and organizations to achieve their goals through cutting-edge technology and exceptional service.
 Our website is designed to provide you with a comprehensive overview of our products and services, as well as the latest news and updates from the world of Apharcad Technologies.
+
+## Working on the site
+
+- Product copy is in `resources/js/data/products.js` and services are in `resources/js/data/services.js`.
+- Contact details, page titles and descriptions are in `config/site.php`.
+- The examples on each service page are in `resources/js/Components/Site/Proof.jsx`, and the product screenshots are in `public/images/work`. Cover customers' names and phone numbers before adding one. Each has a 2000px file and a `-1000` file for phones.
+- The home page carousel's slides are in `resources/js/data/home.js`. The photos in `public/images/photos` were generated with AI, and the product screens in them were added afterwards. Each photo comes in three widths: `name.webp` (1800 pixels), `name-1200.webp` and `name-900.webp`.
+
+Contact form messages are saved to the `contact_messages` table and emailed to `CONTACT_EMAIL`. A deployment needs `php artisan migrate` and working `MAIL_*` settings. Rows with an empty `emailed_at` were saved but not emailed.
+
+- `php artisan contact:send --list` shows messages that were never emailed.
+- `php artisan contact:send` emails them.
+- Set `CONTACT_WHATSAPP` to show a WhatsApp link.
+
+## Server rendering
+
+`npm run build` also creates a server bundle in `bootstrap/ssr`. In production, keep `php artisan inertia:start-ssr` running with Supervisor or a similar tool, and run `php artisan inertia:stop-ssr` after each deployment so it restarts with the new bundle. Pages then arrive complete, which helps slow connections, search engines and visitors without JavaScript. If the process isn't running, the site still works and renders in the browser.
+
+Tests run on an in-memory SQLite database, so `php artisan test` leaves your development data alone.
