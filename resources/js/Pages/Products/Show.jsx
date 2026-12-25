@@ -27,6 +27,11 @@ const media = {
         focus: "100%",
         story: ["omni-cashier", "A cashier scans an item beside a till running Omni-Zed's checkout."],
         screen: "The shop's figures in one place",
+        report: {
+            name: "omni-zed-report",
+            title: "See what sells and what it earns",
+            text: "The analytics report shows a branch's best sellers, sales by category, recorded expenses and estimated gross profit.",
+        },
     },
 };
 
@@ -77,7 +82,7 @@ const extras = { teleconic: Ecommerce, "bulk-sms": SmsUses, "omni-zed": Customer
 
 export default function ProductShow({ slug }) {
     const product = productBySlug[slug];
-    const { hero, focus, close, story, screen } = media[slug];
+    const { hero, focus, close, story, screen, report } = media[slug];
     const Extra = extras[slug];
     // Teleconic ecommerce isn't open yet, so it comes after everything Teleconic does today.
     const upcoming = slug === "teleconic";
@@ -145,6 +150,14 @@ export default function ProductShow({ slug }) {
                     </section>
                 ))}
             </div>
+
+            {report && (
+                <section className="wrap pb-16 md:pb-24">
+                    <h2 className="title-lg">{report.title}</h2>
+                    <p className="lede mt-5 max-w-2xl text-ink-soft">{report.text}</p>
+                    <div data-reveal="rise"><Screen name={report.name} className="mt-8 md:mt-10" imageClassName="border border-line" /></div>
+                </section>
+            )}
 
             {upcoming && <Extra />}
 

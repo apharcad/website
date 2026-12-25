@@ -12,7 +12,7 @@ export const screens = {
         width: 2000,
         height: 1147,
         alt: "Teleconic's overview for a vendor: completed sales, purchases and balances, a chart of sales by month, delivery outcomes, the latest purchases and top customers.",
-        caption: "A vendor's overview. Customers' names and numbers are covered.",
+        caption: "A vendor's overview. Customers' details are covered and the margin is a sample figure.",
     },
     "bulk-sms": {
         file: "bulk-sms",
@@ -29,6 +29,14 @@ export const screens = {
         height: 1375,
         alt: "Omni-Zed's dashboard for a sample shop: net sales, receipts and stock figures, sales by day and category, staff sales and items that need attention.",
         caption: "The dashboard, with sample shop data.",
+    },
+    "omni-zed-report": {
+        file: "omni-zed-report",
+        address: "Omni-Zed",
+        width: 2000,
+        height: 1129,
+        alt: "Omni-Zed's analytics report for a sample shop: units sold, net sales, refunds, expenses and estimated gross profit, with charts of best-selling products and sales by category.",
+        caption: "The analytics report, with sample shop data.",
     },
     checkout: {
         file: "omni-zed-checkout-small",
