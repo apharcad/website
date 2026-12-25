@@ -10,6 +10,7 @@ Our website is designed to provide you with a comprehensive overview of our prod
 ## Working on the site
 
 - Product copy is in `resources/js/data/products.js` and services are in `resources/js/data/services.js`.
+- `npm run social` remakes the pictures shown when a page is shared, in `public/images/social`. Run it after changing a headline, a photo or a product's colour. It needs Google Chrome.
 - Contact details, page titles and descriptions are in `config/site.php`.
 - The examples on each service page are in `resources/js/Components/Site/Proof.jsx`, and the product screenshots are in `public/images/work`. Cover customers' names and phone numbers before adding one. Each has a 2000px file and a `-1000` file for phones.
 - The home page carousel's slides are in `resources/js/data/home.js`. The photos in `public/images/photos` were generated with AI, and the product screens in them were added afterwards. Each photo comes in three widths: `name.webp` (1800 pixels), `name-1200.webp` and `name-900.webp`.

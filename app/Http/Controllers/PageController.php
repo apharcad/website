@@ -11,7 +11,7 @@ class PageController extends Controller
 {
     public function home(): Response
     {
-        return $this->page('Home', config('site.pages.home'));
+        return $this->page('Home', 'home', config('site.pages.home'));
     }
 
     public function product(string $product): Response
@@ -20,12 +20,12 @@ class PageController extends Controller
 
         abort_if($meta === null, 404);
 
-        return $this->page('Products/Show', $meta, ['slug' => $product]);
+        return $this->page('Products/Show', "product-{$product}", $meta, ['slug' => $product]);
     }
 
     public function services(): Response
     {
-        return $this->page('Services/Index', config('site.pages.services'));
+        return $this->page('Services/Index', 'services', config('site.pages.services'));
     }
 
     public function service(string $service): Response
@@ -34,12 +34,12 @@ class PageController extends Controller
 
         abort_if($meta === null, 404);
 
-        return $this->page('Services/Show', $meta, ['slug' => $service]);
+        return $this->page('Services/Show', "service-{$service}", $meta, ['slug' => $service]);
     }
 
     public function about(): Response
     {
-        return $this->page('About/Index', config('site.pages.about'));
+        return $this->page('About/Index', 'about', config('site.pages.about'));
     }
 
     public function contact(Request $request): Response
@@ -47,7 +47,7 @@ class PageController extends Controller
         $topics = config('site.topics');
         $about = $request->query('about');
 
-        return $this->page('Contact/Index', config('site.pages.contact'), [
+        return $this->page('Contact/Index', 'contact', config('site.pages.contact'), [
             'topics' => $topics,
             'topic' => is_string($about) && isset($topics[$about]) ? $about : '',
         ]);
@@ -55,7 +55,7 @@ class PageController extends Controller
 
     public function privacy(): Response
     {
-        return $this->page('Privacy', config('site.pages.privacy'));
+        return $this->page('Privacy', 'privacy', config('site.pages.privacy'));
     }
 
     public function sitemap(): HttpResponse
@@ -76,14 +76,15 @@ class PageController extends Controller
     }
 
     /**
+     * @param  string  $card  The page's picture in public/images/social, without ".jpg".
      * @param  array{title: string, description: string}  $meta
      * @param  array<string, mixed>  $props
      */
-    private function page(string $component, array $meta, array $props = []): Response
+    private function page(string $component, string $card, array $meta, array $props = []): Response
     {
         return Inertia::render($component, [
             ...$props,
             'meta' => [...$meta, 'url' => url()->current()],
-        ]);
+        ])->withViewData('card', $card);
     }
 }

@@ -19,7 +19,7 @@ const productHints = {
 export const hintFor = (topic) => serviceBySlug[topic]?.closing.text ?? productHints[topic] ?? "A few plain sentences are enough.";
 
 export const nextSteps = [
-    ["We read it", "Your message goes to our team in Ho, with the way you'd like to be answered."],
+    ["We read it", "Your message goes to our team, with the way you'd like to be answered."],
     ["We get in touch", "We ask about the problem, who it affects and any deadline or budget."],
     ["You decide", "For a project, we agree what's included and what it costs before any work starts."],
 ];

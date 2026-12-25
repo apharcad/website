@@ -227,7 +227,7 @@ function Footer({ contact }) {
             <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_1fr_0.7fr_1.1fr]">
                 <div className="sm:col-span-2 lg:col-span-1">
                     <Wordmark inverse />
-                    <p className="mt-5 max-w-xs text-[#cbbcdb]">Websites, apps and business systems from Ho, Ghana.</p>
+                    <p className="mt-5 max-w-xs text-[#cbbcdb]">Websites, apps and business systems, built and looked after.</p>
                 </div>
                 <FooterList title="Services" links={services.map(({ title, slug }) => [title, `/services/${slug}`])} />
                 <FooterList title="Products" links={products.map(({ name, slug }) => [name, `/products/${slug}`])} />

@@ -28,9 +28,9 @@ export default function About() {
             <section className="overflow-hidden bg-lilac">
                 <div className="wrap grid items-center gap-x-10 gap-y-10 py-12 md:py-16 lg:grid-cols-[1fr_1.05fr]">
                     <div>
-                        <h1 className="title-xl lg:text-[clamp(3.5rem,5.4vw,4.75rem)]">A technology company in Ho, Ghana</h1>
+                        <h1 className="title-xl lg:text-[clamp(3.5rem,5.4vw,4.75rem)]">A technology company that builds and runs software</h1>
                         <p className="lede mt-6 max-w-xl text-ink-soft">
-                            We design, build and look after websites, apps and business systems for companies across Ghana. We also run three software products of our own, for shop counters, salons and people who sell from their phones.
+                            We design, build and look after websites, apps and business systems. We also run three software products of our own, for shop counters, salons and people who sell from their phones.
                         </p>
                     </div>
                     <figure>
@@ -114,7 +114,7 @@ export default function About() {
                     </div>
                 </div>
             </section>
-            <ContactBand title="Work with us" topic="project" button="Discuss your project" text="Tell us what you want to build, fix or improve. We're in Ho and work with businesses across Ghana." />
+            <ContactBand title="Work with us" topic="project" button="Discuss your project" text="Tell us what you want to build, fix or improve, and who will use it." />
         </Layout>
     );
 }

@@ -39,7 +39,7 @@ class ContactRequest extends FormRequest
             'reply_by.in' => 'Choose how we should reply.',
             'phone.required' => 'Enter the phone number we should use.',
             'email.required' => 'Enter the email address we should write to.',
-            'phone.regex' => 'Enter a full phone number, for example 020 000 0000.',
+            'phone.regex' => 'Enter a full phone number, for example +233 20 000 0000.',
             'email.email' => 'Enter an email address in the form name@example.com.',
             'topic.required' => 'Choose what your message is about.',
             'topic.in' => 'Choose what your message is about.',

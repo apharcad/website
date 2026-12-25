@@ -3,7 +3,7 @@ export const slides = [
     {
         key: "company",
         title: "We build the software your business runs on",
-        text: "Websites, apps and business systems, designed and built in Ho for businesses across Ghana, and looked after once they're live.",
+        text: "Websites, apps and business systems, designed and built around how you work, and looked after once they're live.",
         button: "Start a project",
         label: "Services",
         tone: "ink",

@@ -259,6 +259,24 @@ it('never emails an enquiry twice', function () {
     Mail::assertSentCount(1);
 });
 
+it('gives every page its own picture for social sites', function () {
+    preg_match_all('#<loc>(.*?)</loc>#', $this->get('/sitemap.xml')->getContent(), $pages);
+
+    $pictures = array_map(function (string $url) {
+        $html = $this->get($url)->getContent();
+        expect(preg_match('#<meta property="og:image" content="(.*?)">#', $html, $match))->toBe(1);
+        expect($html)->toContain('<meta name="twitter:image" content="'.$match[1].'">');
+
+        $file = public_path(parse_url($match[1], PHP_URL_PATH));
+        // WhatsApp ignores large pictures.
+        expect(array_slice(getimagesize($file), 0, 2))->toBe([1200, 630])->and(filesize($file))->toBeLessThan(300_000);
+
+        return $file;
+    }, $pages[1]);
+
+    expect($pictures)->toHaveCount(13)->and(array_unique($pictures))->toHaveCount(13);
+});
+
 it('has every size of every photo and screenshot the pages use', function () {
     $source = collect(File::allFiles(resource_path('js')))->map->getContents()->implode("\n");
 

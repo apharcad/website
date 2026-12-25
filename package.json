@@ -3,7 +3,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build && vite build --ssr",
-        "dev": "vite"
+        "dev": "vite",
+        "social": "node scripts/social-cards/build.mjs"
     },
     "devDependencies": {
         "@headlessui/react": "^2.2.10",

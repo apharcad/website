@@ -16,16 +16,16 @@ return [
 
     'pages' => [
         'home' => [
-            'title' => 'Apharcad Technologies | Websites, apps and IT services in Ghana',
-            'description' => 'Apharcad Technologies designs, builds and looks after websites, apps and business systems from Ho, Ghana. Cloud, security and digital marketing too.',
+            'title' => 'Apharcad Technologies | Websites, apps and IT services',
+            'description' => 'Apharcad Technologies designs, builds and looks after websites, apps and business systems. Cloud, security and digital marketing too.',
         ],
         'services' => [
             'title' => 'Services | Apharcad Technologies',
-            'description' => 'Web and app development, UI/UX design, cloud and DevOps, security, SEO and digital marketing for businesses in Ghana.',
+            'description' => 'Web and app development, UI/UX design, cloud and DevOps, security, SEO and digital marketing for your business.',
         ],
         'about' => [
             'title' => 'About | Apharcad Technologies',
-            'description' => 'Apharcad Technologies is a technology company in Ho, Ghana. We design, build and support systems for businesses, and run three products of our own.',
+            'description' => 'Apharcad Technologies is a technology company that builds and runs software. We design, build and support websites, apps and systems, and run three products of our own.',
         ],
         'contact' => [
             'title' => 'Contact | Apharcad Technologies',
@@ -40,7 +40,7 @@ return [
     'services' => [
         'development' => [
             'title' => 'Web and app development | Apharcad Technologies',
-            'description' => 'Websites, web apps, mobile apps and integrations for businesses in Ghana, including work on existing systems.',
+            'description' => 'Websites, web apps, mobile apps and integrations for your business, including work on existing systems.',
         ],
         'design' => [
             'title' => 'UI/UX design | Apharcad Technologies',
@@ -62,12 +62,12 @@ return [
 
     'products' => [
         'teleconic' => [
-            'title' => 'Teleconic | Run your own online business in Ghana',
+            'title' => 'Teleconic | Run your own online business',
             'description' => 'Run your own online business with Teleconic. Sell result checkers, vouchers, data, airtime and bulk SMS from a branded website with little capital.',
         ],
         'bulk-sms' => [
-            'title' => 'Teleconic Bulk SMS | Business messaging in Ghana',
-            'description' => 'Send bulk SMS in Ghana from your own sender name. Import contacts, schedule messages, preview before sending and check the delivery status of each one.',
+            'title' => 'Teleconic Bulk SMS | Business messaging',
+            'description' => 'Send bulk SMS from your own sender name. Import contacts, schedule messages, preview before sending and check the delivery status of each one.',
         ],
         'omni-zed' => [
             'title' => 'Omni-Zed | Point of sale and stock control for shops',
