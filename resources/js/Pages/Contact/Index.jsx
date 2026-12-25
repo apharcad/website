@@ -138,7 +138,7 @@ export default function Contact({ auth }) {
                                                 name="name"
                                                 value={formData.name}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600"
+                                                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-purple-600"
                                                 placeholder="John Doe"
                                                 required
                                             />
@@ -156,7 +156,7 @@ export default function Contact({ auth }) {
                                                 name="email"
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600"
+                                                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-purple-600"
                                                 placeholder="john@example.com"
                                                 required
                                             />
@@ -177,7 +177,7 @@ export default function Contact({ auth }) {
                                                 name="phone"
                                                 value={formData.phone}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600"
+                                                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-purple-600"
                                                 placeholder="+1 (123) 456-7890"
                                             />
                                         </div>
@@ -194,7 +194,7 @@ export default function Contact({ auth }) {
                                                 name="subject"
                                                 value={formData.subject}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600"
+                                                className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-purple-600"
                                                 placeholder="How can we help you?"
                                                 required
                                             />
@@ -214,7 +214,7 @@ export default function Contact({ auth }) {
                                             value={formData.message}
                                             onChange={handleChange}
                                             rows="6"
-                                            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-600"
+                                            className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-hidden focus:ring-2 focus:ring-purple-600"
                                             placeholder="Tell us about your project, questions, or feedback..."
                                             required
                                         ></textarea>

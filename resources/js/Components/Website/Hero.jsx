@@ -23,7 +23,7 @@ export default function Hero() {
                         GET TRUSTED BY OUR CLIENTS
                     </p>
                     
-                    <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                    <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight md:leading-none">
                         Empower Your Business Journey With IT Expertise
                     </h1>
                     

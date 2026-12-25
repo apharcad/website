@@ -121,7 +121,7 @@ export default function PagesIndex({ auth }) {
                                                 alt={page.title}
                                                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                                             />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                                            <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent flex items-end">
                                                 <h3 className="text-white text-2xl font-bold p-6">
                                                     {page.title}
                                                 </h3>

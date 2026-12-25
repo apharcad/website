@@ -26,7 +26,7 @@ export default function Navbar({ auth }) {
 
     const navbarClass = isScrolled
         ? "fixed top-0 left-0 right-0 bg-white shadow-lg z-50 transition-all duration-300 ease-in-out"
-        : "bg-white shadow transition-all duration-300 ease-in-out";
+        : "bg-white shadow-sm transition-all duration-300 ease-in-out";
 
     const isActive = (path) => {
         return url.startsWith(path)
@@ -163,7 +163,7 @@ export default function Navbar({ auth }) {
                     {/* Mobile Menu Button */}
                     <div className="md:hidden">
                         <motion.button
-                            className="text-gray-700 focus:outline-none"
+                            className="text-gray-700 focus:outline-hidden"
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                             whileTap={{ scale: 0.9 }}
                         >

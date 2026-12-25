@@ -12,11 +12,11 @@ const AboutSection = () => {
                     development services.
                 </p>
                 <div className="flex justify-center gap-6 mt-6">
-                    <div className="p-6 bg-white rounded-lg shadow">
+                    <div className="p-6 bg-white rounded-lg shadow-sm">
                         <h3 className="text-xl font-bold">6800+</h3>
                         <p>Satisfied Clients</p>
                     </div>
-                    <div className="p-6 bg-white rounded-lg shadow">
+                    <div className="p-6 bg-white rounded-lg shadow-sm">
                         <h3 className="text-xl font-bold">300+</h3>
                         <p>IT Senior Professionals</p>
                     </div>

@@ -260,7 +260,7 @@ export default function BlogCategory({ auth, category }) {
                                 {/* Pagination - Static for now */}
                                 {categoryPosts.length > 0 && (
                                     <div className="mt-12 flex justify-center">
-                                        <nav className="inline-flex rounded-md shadow">
+                                        <nav className="inline-flex rounded-md shadow-sm">
                                             <a
                                                 href="#"
                                                 className="py-2 px-4 bg-white border border-gray-300 rounded-l-md text-gray-700 hover:bg-gray-50"
@@ -310,7 +310,7 @@ export default function BlogCategory({ auth, category }) {
                                         <input
                                             type="text"
                                             placeholder="Search articles..."
-                                            className="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                            className="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                                         />
                                         <button className="absolute right-3 top-2">
                                             <svg
@@ -384,7 +384,7 @@ export default function BlogCategory({ auth, category }) {
                                                     <img
                                                         src={post.image}
                                                         alt={post.title}
-                                                        className="w-full h-full object-cover rounded"
+                                                        className="w-full h-full object-cover rounded-sm"
                                                     />
                                                 </div>
                                                 <div className="ml-4">
@@ -417,7 +417,7 @@ export default function BlogCategory({ auth, category }) {
                                             <input
                                                 type="email"
                                                 placeholder="Your email address"
-                                                className="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                                className="w-full px-4 py-2 rounded-md border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                                                 required
                                             />
                                         </div>

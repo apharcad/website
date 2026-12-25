@@ -265,7 +265,7 @@ export default function BlogShow({ auth, postId }) {
                                                     <img
                                                         src={relatedPost.image}
                                                         alt={relatedPost.title}
-                                                        className="w-full h-full object-cover rounded"
+                                                        className="w-full h-full object-cover rounded-sm"
                                                     />
                                                 </div>
                                                 <div className="ml-4">
@@ -297,7 +297,7 @@ export default function BlogShow({ auth, postId }) {
                                             <input
                                                 type="email"
                                                 placeholder="Your email address"
-                                                className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                                className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-purple-500"
                                                 required
                                             />
                                         </div>

@@ -151,7 +151,7 @@ export default function Blog({ auth }) {
                                                             <span>
                                                                 {post.date}
                                                             </span>
-                                                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
+                                                            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded-sm">
                                                                 {post.category}
                                                             </span>
                                                         </div>
@@ -181,19 +181,19 @@ export default function Blog({ auth }) {
                                 {/* Pagination */}
                                 <div className="flex justify-center mt-10">
                                     <nav className="flex items-center space-x-2">
-                                        <Link className="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-50">
+                                        <Link className="px-3 py-1 rounded-sm border border-gray-300 text-gray-600 hover:bg-gray-50">
                                             Prev
                                         </Link>
-                                        <Link className="px-3 py-1 rounded border bg-purple-700 text-white">
+                                        <Link className="px-3 py-1 rounded-sm border bg-purple-700 text-white">
                                             1
                                         </Link>
-                                        <Link className="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-50">
+                                        <Link className="px-3 py-1 rounded-sm border border-gray-300 text-gray-600 hover:bg-gray-50">
                                             2
                                         </Link>
-                                        <Link className="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-50">
+                                        <Link className="px-3 py-1 rounded-sm border border-gray-300 text-gray-600 hover:bg-gray-50">
                                             3
                                         </Link>
-                                        <Link className="px-3 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-50">
+                                        <Link className="px-3 py-1 rounded-sm border border-gray-300 text-gray-600 hover:bg-gray-50">
                                             Next
                                         </Link>
                                     </nav>
@@ -214,7 +214,7 @@ export default function Blog({ auth }) {
                                         <input
                                             type="text"
                                             placeholder="Search posts..."
-                                            className="flex-1 px-4 py-2 border border-gray-300 rounded-l focus:outline-none focus:ring-2 focus:ring-purple-600"
+                                            className="flex-1 px-4 py-2 border border-gray-300 rounded-l focus:outline-hidden focus:ring-2 focus:ring-purple-600"
                                         />
                                         <button className="bg-purple-700 text-white px-4 py-2 rounded-r hover:bg-purple-800">
                                             <svg
@@ -245,7 +245,7 @@ export default function Blog({ auth }) {
                                             <li key={index} className="mb-2">
                                                 <Link
                                                     href={`/blog/category/${category.toLowerCase()}`}
-                                                    className={`block px-3 py-2 rounded ${index === 0 ? "bg-purple-700 text-white" : "hover:bg-gray-100"}`}
+                                                    className={`block px-3 py-2 rounded-sm ${index === 0 ? "bg-purple-700 text-white" : "hover:bg-gray-100"}`}
                                                 >
                                                     {category}
                                                 </Link>
@@ -272,7 +272,7 @@ export default function Blog({ auth }) {
                                                     <img
                                                         src={post.image}
                                                         alt={post.title}
-                                                        className="w-16 h-16 object-cover rounded mr-3"
+                                                        className="w-16 h-16 object-cover rounded-sm mr-3"
                                                     />
                                                     <div>
                                                         <h4 className="font-medium hover:text-purple-700 transition">
@@ -313,7 +313,7 @@ export default function Blog({ auth }) {
                                 <input
                                     type="email"
                                     placeholder="Your email address"
-                                    className="flex-1 px-4 py-3 rounded-l-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-300"
+                                    className="flex-1 px-4 py-3 rounded-l-md text-gray-800 focus:outline-hidden focus:ring-2 focus:ring-purple-300"
                                 />
                                 <button className="bg-gray-900 text-white px-6 py-3 rounded-r-md hover:bg-gray-800 transition">
                                     Subscribe

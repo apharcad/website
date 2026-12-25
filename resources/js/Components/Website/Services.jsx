@@ -97,7 +97,7 @@ export default function Services() {
                                     alt={service.title} 
                                     className="w-16 h-16 object-cover rounded-full z-10 shadow-md"
                                 />
-                                <div className="absolute -bottom-1 -right-1 bg-accent w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1 shadow-sm">
+                                <div className="absolute -bottom-1 -right-1 bg-accent w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1 group-hover:-translate-y-1 shadow-xs">
                                     <svg className="w-3 h-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
                                     </svg>
