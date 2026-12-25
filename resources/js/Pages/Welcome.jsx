@@ -1,36 +1,36 @@
-import { Head } from '@inertiajs/react';
-import Navbar from '@/Components/Website/Navbar';
-import Hero from '@/Components/Website/Hero';
-import Services from '@/Components/Website/Services';
-import ServicesDetailed from '@/Components/Website/ServicesDetailed';
-import Statistics from '@/Components/Website/Statistics';
-import Community from '@/Components/Website/Community';
-import CaseStudy from '@/Components/Website/CaseStudy';
-import Footer from '@/Components/Website/Footer';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useEffect } from 'react';
+import { Head } from "@inertiajs/react";
+import Navbar from "@/Components/Website/Navbar";
+import Hero from "@/Components/Website/Hero";
+import Services from "@/Components/Website/Services";
+import ServicesDetailed from "@/Components/Website/ServicesDetailed";
+import Statistics from "@/Components/Website/Statistics";
+import Community from "@/Components/Website/Community";
+import CaseStudy from "@/Components/Website/CaseStudy";
+import Footer from "@/Components/Website/Footer";
+import { motion, AnimatePresence } from "framer-motion";
+import { useEffect } from "react";
 
 export default function Welcome({ auth }) {
     // Scroll tracking for reveal animations
     useEffect(() => {
         const handleScroll = () => {
-            const sections = document.querySelectorAll('.reveal-section');
+            const sections = document.querySelectorAll(".reveal-section");
 
-            sections.forEach(section => {
+            sections.forEach((section) => {
                 const sectionTop = section.getBoundingClientRect().top;
                 const windowHeight = window.innerHeight;
 
                 if (sectionTop < windowHeight * 0.75) {
-                    section.classList.add('revealed');
+                    section.classList.add("revealed");
                 }
             });
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener("scroll", handleScroll);
         handleScroll(); // Call once on load
 
         return () => {
-            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener("scroll", handleScroll);
         };
     }, []);
 
@@ -43,15 +43,15 @@ export default function Welcome({ auth }) {
             opacity: 1,
             transition: {
                 duration: 0.5,
-                ease: "easeInOut"
-            }
+                ease: "easeInOut",
+            },
         },
         exit: {
             opacity: 0,
             transition: {
-                duration: 0.5
-            }
-        }
+                duration: 0.5,
+            },
+        },
     };
 
     // For staggered children animations
@@ -60,9 +60,9 @@ export default function Welcome({ auth }) {
         show: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.3
-            }
-        }
+                staggerChildren: 0.3,
+            },
+        },
     };
 
     // Fade-up animation
@@ -74,9 +74,9 @@ export default function Welcome({ auth }) {
             transition: {
                 type: "spring",
                 stiffness: 100,
-                damping: 10
-            }
-        }
+                damping: 10,
+            },
+        },
     };
 
     return (
@@ -87,7 +87,7 @@ export default function Welcome({ auth }) {
                 exit="exit"
                 variants={pageVariants}
             >
-                <Head title="Apharcad Technology - IT Services & Solutions">
+                <Head title="Apharcad Technologies - IT Services & Solutions">
                     <link rel="icon" type="image/png" href="/images/logo.jpg" />
                     <style>{`
                         .reveal-section {

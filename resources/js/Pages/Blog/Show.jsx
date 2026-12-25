@@ -1,24 +1,31 @@
-import { Head } from '@inertiajs/react';
-import { Link } from '@inertiajs/react';
-import Navbar from '@/Components/Website/Navbar';
-import Footer from '@/Components/Website/Footer';
-import { 
-    MotionDiv, MotionSection, MotionH1, MotionP, 
-    fadeIn, slideInLeft, slideInRight, pageTransition 
-} from '@/Components/Website/Animation';
+import { Head } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+import Navbar from "@/Components/Website/Navbar";
+import Footer from "@/Components/Website/Footer";
+import {
+    MotionDiv,
+    MotionSection,
+    MotionH1,
+    MotionP,
+    fadeIn,
+    slideInLeft,
+    slideInRight,
+    pageTransition,
+} from "@/Components/Website/Animation";
 
 export default function BlogShow({ auth, postId }) {
     // In a real application, you would fetch this data from your backend
     const posts = [
         {
             id: 1,
-            title: 'Top 10 UI/UX Design Trends for 2023',
-            slug: 'top-10-ui-ux-design-trends-2023',
-            excerpt: 'Discover the latest UI/UX design trends that are shaping the digital landscape in 2023.',
-            image: '/images/christina-wocintechchat-com-rg1y72eKw6o-unsplash.jpg',
-            category: 'Design',
-            author: 'Alex Johnson',
-            date: 'June 15, 2023',
+            title: "Top 10 UI/UX Design Trends for 2023",
+            slug: "top-10-ui-ux-design-trends-2023",
+            excerpt:
+                "Discover the latest UI/UX design trends that are shaping the digital landscape in 2023.",
+            image: "/images/christina-wocintechchat-com-rg1y72eKw6o-unsplash.jpg",
+            category: "Design",
+            author: "Alex Johnson",
+            date: "June 15, 2023",
             content: `
                 <p>The world of UI/UX design is constantly evolving. In 2023, we're seeing a significant shift towards more immersive and personalized user experiences. Here are the top 10 trends that are dominating the design landscape this year:</p>
                 
@@ -53,17 +60,18 @@ export default function BlogShow({ auth, postId }) {
                 <p>Designers are becoming more conscious of the environmental impact of digital products, implementing practices that reduce energy consumption and carbon footprints.</p>
                 
                 <p>As these trends continue to evolve, the focus remains on creating user experiences that are not just visually appealing but also functional, accessible, and aligned with users' needs and expectations. The most successful designs will be those that thoughtfully incorporate these trends in service of a better overall user experience.</p>
-            `
+            `,
         },
         {
             id: 2,
-            title: 'How Cloud Computing is Transforming Business Operations',
-            slug: 'cloud-computing-transforming-business-operations',
-            excerpt: 'Explore how cloud technology is revolutionizing the way businesses operate and scale in the digital era.',
-            image: '/images/ofspace.jpg',
-            category: 'Cloud Technology',
-            author: 'Sarah Chen',
-            date: 'May 28, 2023',
+            title: "How Cloud Computing is Transforming Business Operations",
+            slug: "cloud-computing-transforming-business-operations",
+            excerpt:
+                "Explore how cloud technology is revolutionizing the way businesses operate and scale in the digital era.",
+            image: "/images/ofspace.jpg",
+            category: "Cloud Technology",
+            author: "Sarah Chen",
+            date: "May 28, 2023",
             content: `
                 <p>Cloud computing has fundamentally changed how businesses operate, enabling unprecedented scalability, flexibility, and efficiency. In this article, we explore the key ways cloud technology is transforming business operations across industries.</p>
                 
@@ -92,20 +100,22 @@ export default function BlogShow({ auth, postId }) {
                 <p>As cloud technologies continue to evolve, we can expect to see even more transformative impacts on business operations. Edge computing, AI integration, and industry-specific cloud solutions are just a few of the developments that will shape the future of business technology.</p>
                 
                 <p>For businesses that haven't yet embraced cloud computing, the competitive advantages it offers make it an increasingly essential consideration. And for those already leveraging cloud services, staying abreast of new developments and optimizing their cloud strategy will be key to maintaining their competitive edge.</p>
-            `
-        }
+            `,
+        },
     ];
 
     // Find the post by ID
-    const post = posts.find(p => p.id === parseInt(postId)) || posts[0];
+    const post = posts.find((p) => p.id === parseInt(postId)) || posts[0];
 
     // Related posts (exclude current post)
-    const relatedPosts = posts.filter(p => p.id !== parseInt(postId)).slice(0, 2);
+    const relatedPosts = posts
+        .filter((p) => p.id !== parseInt(postId))
+        .slice(0, 2);
 
     return (
         <>
-            <Head title={`${post.title} - Apharcad Technology Blog`} />
-            <MotionDiv 
+            <Head title={`${post.title} - Apharcad Technologies Blog`} />
+            <MotionDiv
                 className="min-h-screen bg-white"
                 initial="initial"
                 animate="animate"
@@ -113,23 +123,34 @@ export default function BlogShow({ auth, postId }) {
                 variants={pageTransition}
             >
                 <Navbar auth={auth} />
-                
+
                 {/* Blog Post Header */}
-                <MotionSection 
-                    className="py-16 bg-gray-50"
-                    variants={fadeIn}
-                >
+                <MotionSection className="py-16 bg-gray-50" variants={fadeIn}>
                     <div className="container mx-auto px-4">
                         <div className="max-w-4xl mx-auto">
                             <div className="mb-4">
-                                <Link href="/blog" className="text-purple-600 hover:text-purple-800 inline-flex items-center">
-                                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                                <Link
+                                    href="/blog"
+                                    className="text-purple-600 hover:text-purple-800 inline-flex items-center"
+                                >
+                                    <svg
+                                        className="w-4 h-4 mr-1"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth="2"
+                                            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                                        ></path>
                                     </svg>
                                     Back to Blog
                                 </Link>
                             </div>
-                            <MotionH1 
+                            <MotionH1
                                 className="text-3xl md:text-4xl font-bold mb-4"
                                 variants={fadeIn}
                             >
@@ -137,7 +158,9 @@ export default function BlogShow({ auth, postId }) {
                             </MotionH1>
                             <div className="flex flex-wrap items-center text-gray-600 mb-6">
                                 <span className="mr-4 mb-2">{post.date}</span>
-                                <span className="mr-4 mb-2">By {post.author}</span>
+                                <span className="mr-4 mb-2">
+                                    By {post.author}
+                                </span>
                                 <span className="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm mb-2">
                                     {post.category}
                                 </span>
@@ -145,51 +168,69 @@ export default function BlogShow({ auth, postId }) {
                         </div>
                     </div>
                 </MotionSection>
-                
+
                 {/* Featured Image */}
                 <div className="w-full bg-gray-200 h-96 md:h-[500px] relative">
-                    <img 
-                        src={post.image} 
-                        alt={post.title} 
+                    <img
+                        src={post.image}
+                        alt={post.title}
                         className="w-full h-full object-cover"
                     />
                 </div>
-                
+
                 {/* Article Content */}
                 <MotionSection className="py-16">
                     <div className="container mx-auto px-4">
                         <div className="flex flex-col lg:flex-row">
-                            <MotionDiv 
+                            <MotionDiv
                                 className="lg:w-2/3 lg:pr-12"
                                 variants={slideInLeft}
                             >
-                                <div 
-                                    className="prose prose-lg max-w-none" 
-                                    dangerouslySetInnerHTML={{ __html: post.content }}
+                                <div
+                                    className="prose prose-lg max-w-none"
+                                    dangerouslySetInnerHTML={{
+                                        __html: post.content,
+                                    }}
                                 />
-                                
+
                                 {/* Share and Tags */}
                                 <div className="mt-12 pt-6 border-t border-gray-200">
                                     <div className="flex flex-wrap items-center justify-between">
                                         <div className="mb-4 lg:mb-0">
-                                            <h4 className="text-lg font-semibold mb-2">Share this article</h4>
+                                            <h4 className="text-lg font-semibold mb-2">
+                                                Share this article
+                                            </h4>
                                             <div className="flex space-x-3">
-                                                <a href="#" className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700">
+                                                <a
+                                                    href="#"
+                                                    className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700"
+                                                >
                                                     <i className="fab fa-facebook-f"></i>
                                                 </a>
-                                                <a href="#" className="w-10 h-10 rounded-full bg-blue-400 text-white flex items-center justify-center hover:bg-blue-500">
+                                                <a
+                                                    href="#"
+                                                    className="w-10 h-10 rounded-full bg-blue-400 text-white flex items-center justify-center hover:bg-blue-500"
+                                                >
                                                     <i className="fab fa-twitter"></i>
                                                 </a>
-                                                <a href="#" className="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center hover:bg-red-700">
+                                                <a
+                                                    href="#"
+                                                    className="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center hover:bg-red-700"
+                                                >
                                                     <i className="fab fa-pinterest"></i>
                                                 </a>
-                                                <a href="#" className="w-10 h-10 rounded-full bg-blue-800 text-white flex items-center justify-center hover:bg-blue-900">
+                                                <a
+                                                    href="#"
+                                                    className="w-10 h-10 rounded-full bg-blue-800 text-white flex items-center justify-center hover:bg-blue-900"
+                                                >
                                                     <i className="fab fa-linkedin-in"></i>
                                                 </a>
                                             </div>
                                         </div>
                                         <div>
-                                            <h4 className="text-lg font-semibold mb-2">Tags</h4>
+                                            <h4 className="text-lg font-semibold mb-2">
+                                                Tags
+                                            </h4>
                                             <div className="flex flex-wrap gap-2">
                                                 <span className="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">
                                                     Technology
@@ -205,51 +246,63 @@ export default function BlogShow({ auth, postId }) {
                                     </div>
                                 </div>
                             </MotionDiv>
-                            
-                            <MotionDiv 
+
+                            <MotionDiv
                                 className="lg:w-1/3 mt-12 lg:mt-0"
                                 variants={slideInRight}
                             >
                                 <div className="bg-gray-50 p-8 rounded-lg shadow-md mb-8">
-                                    <h3 className="text-xl font-semibold mb-6">Related Articles</h3>
+                                    <h3 className="text-xl font-semibold mb-6">
+                                        Related Articles
+                                    </h3>
                                     <div className="space-y-6">
-                                        {relatedPosts.map(relatedPost => (
-                                            <div key={relatedPost.id} className="flex">
+                                        {relatedPosts.map((relatedPost) => (
+                                            <div
+                                                key={relatedPost.id}
+                                                className="flex"
+                                            >
                                                 <div className="w-24 h-24 shrink-0">
-                                                    <img 
-                                                        src={relatedPost.image} 
-                                                        alt={relatedPost.title} 
+                                                    <img
+                                                        src={relatedPost.image}
+                                                        alt={relatedPost.title}
                                                         className="w-full h-full object-cover rounded"
                                                     />
                                                 </div>
                                                 <div className="ml-4">
-                                                    <Link 
-                                                        href={`/blog/${relatedPost.id}`} 
+                                                    <Link
+                                                        href={`/blog/${relatedPost.id}`}
                                                         className="font-medium hover:text-purple-700"
                                                     >
                                                         {relatedPost.title}
                                                     </Link>
-                                                    <p className="text-sm text-gray-500 mt-1">{relatedPost.date}</p>
+                                                    <p className="text-sm text-gray-500 mt-1">
+                                                        {relatedPost.date}
+                                                    </p>
                                                 </div>
                                             </div>
                                         ))}
                                     </div>
                                 </div>
-                                
+
                                 <div className="bg-purple-50 p-8 rounded-lg shadow-md">
-                                    <h3 className="text-xl font-semibold mb-4">Subscribe to Newsletter</h3>
-                                    <p className="text-gray-600 mb-6">Stay updated with our latest news and articles.</p>
+                                    <h3 className="text-xl font-semibold mb-4">
+                                        Subscribe to Newsletter
+                                    </h3>
+                                    <p className="text-gray-600 mb-6">
+                                        Stay updated with our latest news and
+                                        articles.
+                                    </p>
                                     <form>
                                         <div className="mb-4">
-                                            <input 
-                                                type="email" 
-                                                placeholder="Your email address" 
+                                            <input
+                                                type="email"
+                                                placeholder="Your email address"
                                                 className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500"
                                                 required
                                             />
                                         </div>
-                                        <button 
-                                            type="submit" 
+                                        <button
+                                            type="submit"
                                             className="w-full bg-purple-700 text-white py-3 rounded-md hover:bg-purple-800 transition"
                                         >
                                             Subscribe Now
@@ -260,7 +313,7 @@ export default function BlogShow({ auth, postId }) {
                         </div>
                     </div>
                 </MotionSection>
-                
+
                 <Footer />
             </MotionDiv>
         </>
