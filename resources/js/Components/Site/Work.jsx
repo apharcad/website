@@ -18,9 +18,9 @@ export const screens = {
         file: "bulk-sms",
         address: "sms.teleconic.com",
         width: 2000,
-        height: 1147,
-        alt: "Teleconic Bulk SMS reports for one week: units left, messages sent, delivered, failed and pending, a daily activity chart and the start of the message list.",
-        caption: "A week of reports. Senders and recipients are covered.",
+        height: 1365,
+        alt: "Teleconic Bulk SMS's dashboard for a sample salon: messages sent, delivery rate, units used and SMS balance, a chart of daily messages by status, recent campaigns and a scheduled one.",
+        caption: "The dashboard, with sample data.",
     },
     "omni-zed": {
         file: "omni-zed",

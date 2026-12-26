@@ -68,7 +68,8 @@ export function Card({ card, root }) {
             )}
             {art && <div className="art">{art}</div>}
             <header>
-                <ApharcadMark inverse={tone !== "lilac" && tone !== "yellow"} className="brand" />
+                {/* The pink dot would disappear on a pink card. */}
+                <ApharcadMark inverse={tone === "ink" || tone === "purple"} {...(tone === "pink" && { letter: "#fff", dot: "#ffda44" })} className="brand" />
                 <span>Apharcad<small>Technologies</small></span>
             </header>
             <section>

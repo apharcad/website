@@ -1,18 +1,13 @@
-/** Brand marks. The Apharcad mark is redrawn from public/images/logo.jpg. */
-
-export function ApharcadMark({ inverse = false, ...props }) {
+/** The Apharcad mark: a small a with a c cut out of it, and a dot in the middle. `inverse` is for purple and dark backgrounds. */
+export function ApharcadMark({ inverse = false, letter = inverse ? "#ffda44" : "#4a0082", dot = "#f7186a", ...props }) {
     return (
-        <svg viewBox="169 186 328 274" aria-hidden="true" {...props}>
+        <svg viewBox="-46 -46 92 92" aria-hidden="true" {...props}>
             <path
-                fill={inverse ? "#fff" : "#4a0078"}
-                d="M326 190h167l-30 49h-57l-83 217h-52l84-217h-10z"
+                fill={letter}
+                fillRule="evenodd"
+                d="M46 46H0A46 46 0 1 1 46 0ZM24.428-19.086A31 31 0 1 0 24.428 19.086L13.002 10.158A16.5 16.5 0 1 1 13.002-10.158Z"
             />
-            <path fill="#ffb60a" d="M276 190l25 68-74 195h-54z" />
-            <path fill="#ffda28" d="M276 190h51l103 264h-55z" />
-            <path
-                fill="#f0055f"
-                d="M247 267c-32 12-37 48-15 74 30 34 98 47 136 43 37-4 50-34 44-59-4-15-12-27-24-36 12 16 17 36 10 51-8 18-33 24-63 22-45-4-90-27-107-52-8-15 0-32 19-43z"
-            />
+            <circle r="16.6" fill={dot} />
         </svg>
     );
 }
@@ -37,6 +32,17 @@ export function TeleconicMark(props) {
     );
 }
 
+/** Same shapes as the Bulk SMS app's own logo: three messages, the last one a speech bubble. */
+export function BulkSmsMark(props) {
+    return (
+        <svg viewBox="0 0 100 100" aria-hidden="true" {...props}>
+            <path fill="#4a0078" d="M44 3H84a12 12 0 0 1 0 24H44a12 12 0 0 1 0-24z" />
+            <path fill="#f0055f" d="M16 33H72a12 12 0 0 1 0 24H16a12 12 0 0 1 0-24z" />
+            <path fill="#ffb60a" d="M32 63H60a12 12 0 0 1 0 24H45L19 98.5l5.5-14.1A12 12 0 0 1 32 63z" />
+        </svg>
+    );
+}
+
 export function OmniZedMark(props) {
     return (
         <svg viewBox="0 0 128 128" aria-hidden="true" {...props}>
@@ -55,7 +61,7 @@ export function OmniZedMark(props) {
 
 const marks = {
     teleconic: TeleconicMark,
-    "bulk-sms": TeleconicMark,
+    "bulk-sms": BulkSmsMark,
     "omni-zed": OmniZedMark,
 };
 

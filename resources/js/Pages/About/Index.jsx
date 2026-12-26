@@ -8,7 +8,7 @@ import { Status } from "@/Components/Site/Work";
 import { products } from "@/data/products";
 import { areas, serviceBySlug } from "@/data/services";
 
-/** The logo's three strokes as windows. `x` keeps the face in view. */
+/** Three slanted windows. `x` keeps the face in view. */
 const strokes = [
     { image: "service-build", x: "22%", alt: "Someone points at a laptop during a project meeting." },
     { image: "omni-cashier", x: "82%", alt: "A cashier scans an item at a shop till." },

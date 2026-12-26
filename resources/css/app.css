@@ -25,7 +25,7 @@
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-display: 'Red Hat Display', 'Red Hat Text', ui-sans-serif, sans-serif;
 
-  /* Taken from the logo. Each product owns one of its three strokes. */
+  /* Purple and pink come from the logo. Each product owns one of the three brand colours. */
   --color-purple-brand: #4a0082;
   --color-pink-brand: #f7186a;
   --color-pink-deep: #d60f58;
