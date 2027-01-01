@@ -23,6 +23,14 @@ Contact form messages are saved to the `contact_messages` table and emailed to `
 
 ## Server rendering
 
-`npm run build` also creates a server bundle in `bootstrap/ssr`. In production, keep `php artisan inertia:start-ssr` running with Supervisor or a similar tool, and run `php artisan inertia:stop-ssr` after each deployment so it restarts with the new bundle. Pages then arrive complete, which helps slow connections, search engines and visitors without JavaScript. If the process isn't running, the site still works and renders in the browser.
+`npm run build` also creates a server bundle in `bootstrap/ssr`. On hosts configured for server rendering, run `php artisan inertia:start-ssr` under a process supervisor and restart that service after deploying a new bundle. The shared Apharcad production host renders pages in the browser.
 
 Tests run on an in-memory SQLite database, so `php artisan test` leaves your development data alone.
+
+## Production releases
+
+Updates merged into the `production` branch run the Apharcad release workflow.
+GitHub tests the commit on PHP 8.4 and builds the Vite assets on Node 24. The
+production server receives the resulting archive and uses its existing PHP 8.4
+pool. To set up the server and GitHub environment, run a migration, or roll
+back, see [the production release runbook](deploy/README.md).
