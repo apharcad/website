@@ -62,8 +62,8 @@ return [
 
     'products' => [
         'teleconic' => [
-            'title' => 'Teleconic | Run your own online business',
-            'description' => 'Run your own online business with Teleconic. Sell result checkers, vouchers, data, airtime and bulk SMS from a branded website with little capital.',
+            'title' => 'Teleconic | Your own business website in minutes',
+            'description' => 'Create a business website in your name and colours, and sell products, data, airtime and result checkers. We build, host and maintain it for you.',
         ],
         'bulk-sms' => [
             'title' => 'Teleconic Bulk SMS | Business messaging',
@@ -84,7 +84,7 @@ return [
         'security' => 'Security and risk',
         'marketing' => 'SEO and digital marketing',
         'teleconic' => 'Teleconic',
-        'teleconic-ecommerce' => 'Teleconic ecommerce launch',
+        'teleconic-ecommerce' => 'Teleconic online shop',
         'bulk-sms' => 'Teleconic Bulk SMS',
         'omni-zed' => 'Omni-Zed',
         'other' => 'Something else',

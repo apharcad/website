@@ -14,8 +14,8 @@ export const slides = [
     },
     {
         key: "teleconic",
-        title: "Open your online shop in minutes",
-        text: "Sell result checkers, vouchers, data and airtime under your own brand. Start with little or no capital and no website to pay for.",
+        title: "Your own business website in minutes",
+        text: "Sell products, data, airtime and result checkers under your own name. We build, host and maintain it, so there's no website bill.",
         button: "Explore Teleconic",
         label: "Teleconic",
         tone: "purple",
@@ -61,13 +61,13 @@ export const serviceTiles = [
 
 /** Photos for the products on the home page. The first product gets the full-width panel. */
 export const productPhotos = {
-    teleconic: { image: "teleconic-studio", alt: "Teleconic's vendor workspace on a MacBook and a customer's account on an iPhone." },
+    teleconic: { image: "teleconic-workspace", alt: "Teleconic's vendor workspace on a MacBook and a customer's account on an iPhone." },
     "bulk-sms": { image: "sms-studio", alt: "A hand holding a phone with messages from a salon's own sender name." },
     "omni-zed": { image: "omni-studio", alt: "Two Omni-Zed tills, one showing the checkout and one showing the customer display." }
 };
 
 export const home = {
     services: { title: "What we can do for your business", text: "Bring us the job your business struggles with. We design and build the website, app or system for it, then look after it once it's live." },
-    work: { title: "Products we built and run ourselves", text: "Teleconic helps you sell online, Bulk SMS helps you reach your customers and Omni-Zed, now in early access, helps you run your shop." },
+    work: { title: "Products we built and run ourselves", text: "Teleconic gives you a website to sell from, Bulk SMS helps you reach your customers and Omni-Zed, now in early access, helps you run your shop." },
     contact: { title: "Tell us what you need", text: "Ask about a product, request an Omni-Zed demo or describe something you want built. A few plain sentences are enough to start." }
 };

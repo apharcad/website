@@ -3,53 +3,56 @@ export const products = [
         slug: "teleconic",
         name: "Teleconic",
         tone: "purple",
-        primary: { label: "Open your store", href: "https://teleconic.com/register" },
+        primary: { label: "Create your website", href: "https://teleconic.com/vendor/account" },
         secondary: { label: "Visit teleconic.com", href: "https://teleconic.com" },
         docs: { label: "API documentation", href: "https://api.teleconic.com/docs" },
-        summary: "Run your own online business under your brand",
-        headline: "Run your own online business",
-        intro: "Teleconic gives you a branded online store for result checkers, vouchers, data bundles and airtime. We build, host and maintain the platform, so you can launch within minutes and start selling with little or no capital.",
-        tabText: "Your own branded website for selling result checkers, vouchers, data and airtime, hosted and maintained for you.",
+        summary: "Your own business website, with no website bill",
+        headline: "Your own business website, ready in minutes",
+        intro: "Choose your name, logo and colours, add what you sell and share your link. We build, host and maintain it, so there's no website bill and nothing to fix.",
+        tabText: "A business website in your name and colours for selling products, data, airtime and result checkers, hosted and maintained for you.",
         points: [
-            "Result checkers, vouchers, data and airtime",
+            "Products, data, airtime and result checkers",
             "Your name, logo and colours",
-            "No website to build or maintain"
+            "Nothing to pay for setup, hosting or maintenance"
         ],
         story: {
             title: "A result checker at 10pm",
             paragraphs: [
                 "Results are out and a student wants to check hers tonight. The shops near her are closed, and she's sending messages to anyone who might have a WASSCE checker. You're already in bed.",
-                "With your Teleconic store, she opens your website on her phone and buys the checker there. The order is recorded under your brand, and in the morning you can see whether it completed, is still processing or needs your attention."
+                "With your Teleconic website, she opens your website on her phone and buys the checker there. The order is recorded under your brand, and in the morning you can see whether it completed, is still processing or needs your attention."
             ]
         },
         benefits: [
-            { title: "A shop with your name on it", text: "Customers see your name, logo, colours and support details. Use a teleconic.com subdomain or bring your own domain." },
-            { title: "Start without a developer", text: "You don't pay anyone to build or maintain a website. Register, complete the onboarding requirements and set up your store, which can be online within minutes." },
-            { title: "More than one thing to sell", text: "Offer result checkers for WASSCE and BECE, other vouchers, data bundles for MTN, Telecel and AT, airtime and bulk SMS from the same store." },
+            { title: "A website with your name on it", text: "Customers see your name, logo, colours and contact details. Use yourname.teleconic.com or a domain you already own." },
+            { title: "No website bill", text: "You don't pay us to set up, host or maintain it, and you don't need a developer. Improvements reach your website by themselves." },
+            { title: "More than one thing to sell", text: "Sell your own goods, data bundles for MTN, Telecel and AT, airtime, and WASSCE and BECE result checkers from the same website." },
             { title: "Orders you can follow", text: "See which orders have completed, which are processing and which need attention, so you have an answer when a customer asks." }
         ],
         groups: [
             {
                 title: "What you can sell",
                 items: [
-                    { title: "Result checkers and vouchers", text: "Sell WASSCE and BECE checkers and other vouchers to students and parents from your own store." },
+                    { title: "Your own products", text: "Open an online shop for clothes, electronics, food and more, with photos, sizes, stock and sale prices. We turn it on when you ask and your account is approved." },
+                    { title: "Your own services", text: "List up to 12, such as printing, repairs or braiding, each with a picture, a price and a button that opens WhatsApp, a call or a link." },
+                    { title: "Result checkers and vouchers", text: "Sell WASSCE and BECE checkers and other vouchers to students and parents from your own website." },
                     { title: "Data bundles and airtime", text: "Offer MTN, Telecel and AT data bundles, and airtime, without keeping a queue at your door." },
                     { title: "Bulk SMS", text: "Sell bulk SMS to customers who need to reach their own members or buyers." },
                     { title: "AFA registrations", text: "Manage AFA registrations for your customers from your vendor account." }
                 ]
             },
             {
-                title: "Your storefront",
+                title: "Your website",
                 items: [
-                    { title: "Your brand and campaigns", text: "Set your name, logo, colours, campaigns and support details so customers know whose shop they're in." },
-                    { title: "Draft before you publish", text: "Changes stay in draft until you publish them, so customers never see a half-finished page." },
-                    { title: "An app on their phone", text: "Customers can install your store on their phone like an app and get notifications from it." }
+                    { title: "Your words and pictures", text: "Write the headline, add banners and campaigns, and list your phone number, WhatsApp and social pages." },
+                    { title: "A proper link preview", text: "Share your link on WhatsApp and it shows your own name and colours." },
+                    { title: "Preview before you publish", text: "Check phone and computer sizes while you edit. Changes stay in draft until you publish them." },
+                    { title: "An app on their phone", text: "Customers can install your website on their phone like an app and get notifications from it." }
                 ]
             },
             {
                 title: "Money and team",
                 items: [
-                    { title: "Wallets and deposits", text: "Customers can keep a wallet with your store and deposit into it for their purchases." },
+                    { title: "Wallets and deposits", text: "Customers can keep a wallet with your business and deposit into it for their purchases." },
                     { title: "Withdrawals", text: "Withdraw to a payout account you've confirmed, with Mobile Money at the centre of how money moves." },
                     { title: "Staff roles", text: "Give each person the permissions their work needs, and keep the rest to yourself." },
                     { title: "Sales and API", text: "Check your sales overview at a glance. Developers can connect their own systems through the API." }
@@ -57,19 +60,20 @@ export const products = [
             }
         ],
         steps: [
-            { title: "Register as a vendor", text: "Create your account on teleconic.com." },
-            { title: "Complete onboarding", text: "Provide what's asked for so your account can be set up to sell." },
-            { title: "Make the store yours", text: "Add your name, logo, colours and support details, then publish." },
-            { title: "Share your link", text: "Send your website address to customers and watch their orders come in." }
+            { title: "Register", text: "Create your account on teleconic.com with your email and phone number." },
+            { title: "Name your website", text: "Choose your business name and its teleconic.com address." },
+            { title: "Make it yours", text: "Add your logo, colours and what you sell. Complete onboarding and your payout account." },
+            { title: "Publish and share", text: "Put it live, then send the link to your customers." }
         ],
         questions: [
             { question: "Do I need to know how to build websites?", answer: "No. Teleconic builds, hosts and maintains the platform. You choose your name, logo and colours, fill in your details and publish when you're happy." },
-            { question: "How much money do I need to start?", answer: "You can start with little or no capital, and there's no website development or maintenance to pay for. Check the terms for each service when you register, or ask us before you begin." },
-            { question: "Can I use my own domain?", answer: "Yes. Your store can sit on a teleconic.com subdomain or on your own domain." },
+            { question: "What do I pay for?", answer: "Not the website. You don't pay us to set up, host or maintain it. You pay for what you sell and use: your stock or the cost of each data, airtime or checker order, SMS credits, and any payment or service fees that apply." },
+            { question: "How soon can I start selling?", answer: "You can create the website in minutes. Before you sell, you complete onboarding and add a payout account." },
+            { question: "Can I use my own domain?", answer: "Yes. Every website gets a teleconic.com address. If you buy your own domain, we'll help you connect it." },
             { question: "Will every service be on my account?", answer: "Not necessarily. Availability depends on the service and on your account, so check what's open to you after you complete onboarding." },
-            { question: "Can I sell my own physical products?", answer: "Not yet. Teleconic ecommerce is coming soon and will let you open an online store for goods such as clothes, food or cosmetics." }
+            { question: "Can I sell my own physical products?", answer: "Yes. The online shop is for your own goods, such as clothes, electronics or food. Ask us and we'll turn it on for your account once it's approved." }
         ],
-        closing: { title: "Open your store", text: "Register on Teleconic, complete onboarding and give your customers a place to buy from you, even after you've closed for the day." }
+        closing: { title: "Give your business its own website", text: "Choose a name, see it online in minutes and give customers a place to buy from you, even after you've closed for the day." }
     },
     {
         slug: "bulk-sms",
@@ -218,16 +222,17 @@ export const productBySlug = Object.fromEntries(
     products.map((product) => [product.slug, product]),
 );
 
-/** Announced, not open yet. Keep it in the future tense until it launches. */
+/** Teleconic turns the online shop on for one account at a time, so always say it's on request. */
 export const ecommerce = {
-    title: "Coming soon: Teleconic ecommerce",
-    text: "You'll be able to open an online store for your own goods, such as clothes, food, cosmetics, electronics or crafts. It will run on Teleconic, with no website development or maintenance costs for you.",
+    title: "Open a shop that never closes",
+    text: "Put your clothes, gadgets, food or cosmetics on your own Teleconic website. Customers choose, order and follow delivery without waiting for a reply.",
     points: [
-        "An online store for your own physical products",
-        "No website development or maintenance costs",
-        "Built on the same Teleconic platform"
+        "Photos, sizes, colours and stock",
+        "Sales with a countdown that end on time",
+        "Pickup, or delivery you arrange"
     ],
-    button: "Tell me when it opens"
+    button: "Ask for the online shop",
+    note: "The shop is available on request. We review and turn it on for each account. The photo shows an example store."
 };
 
 /** Omni-Zed's second screen. */

@@ -4,15 +4,23 @@ export function Status({ children }) {
     return <span className="inline-block rounded-md border border-current/25 bg-white px-2 py-0.5 align-middle font-sans text-sm font-semibold tracking-normal whitespace-nowrap text-ink">{children}</span>;
 }
 
-/** App screens, in two sizes, shown inside BrowserFrame. Customers' names and phone numbers are covered in the files. */
+/** App screens, in two sizes, shown inside BrowserFrame. The files show sample businesses, never a real customer's. */
 export const screens = {
     teleconic: {
-        file: "teleconic",
+        file: "teleconic-overview",
         address: "teleconic.com",
-        width: 2000,
-        height: 1147,
+        width: 1800,
+        height: 1125,
         alt: "Teleconic's overview for a vendor: completed sales, purchases and balances, a chart of sales by month, delivery outcomes, the latest purchases and top customers.",
-        caption: "A vendor's overview. Customers' details are covered and the margin is a sample figure.",
+        caption: "A vendor's overview, with sample data.",
+    },
+    "teleconic-editor": {
+        file: "teleconic-editor",
+        address: "teleconic.com",
+        width: 1800,
+        height: 1125,
+        alt: "Teleconic's website editor: logo, colour and appearance settings beside a live preview of a sample data store.",
+        caption: "The website editor, with a sample store.",
     },
     "bulk-sms": {
         file: "bulk-sms",
@@ -69,7 +77,7 @@ export function Screen({ name, className = "", captionClassName = "text-ink-soft
     const image = (
         <img
             src={src}
-            srcSet={single ? undefined : `/images/work/${file}-1000.webp 1000w, ${src} 2000w`}
+            srcSet={single ? undefined : `/images/work/${file}-1000.webp 1000w, ${src} ${width}w`}
             sizes={single ? undefined : sizes}
             width={width}
             height={height}

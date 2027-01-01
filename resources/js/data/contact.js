@@ -9,8 +9,8 @@ export const replies = [
 
 const productHints = {
     project: "What should it do, who will use it and when do you need it?",
-    teleconic: "Ask about opening a store, what you can sell or your existing account.",
-    "teleconic-ecommerce": "Tell us what you'd like to sell and we'll let you know when it opens.",
+    teleconic: "Ask about creating a website, what you can sell or your existing account.",
+    "teleconic-ecommerce": "Tell us your business name and what you sell, and we'll take you through the online shop.",
     "bulk-sms": "Ask about sender names, units or sending from your own software.",
     "omni-zed": "Tell us about your shop, how many branches you have and what slows you down.",
 };

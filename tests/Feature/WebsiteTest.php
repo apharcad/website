@@ -288,4 +288,14 @@ it('has every size of every photo and screenshot the pages use', function () {
             ->and(public_path("images/photos/{$photo}-900.webp"))->toBeFile()
             ->and(public_path("images/photos/{$photo}-1200.webp"))->toBeFile();
     }
+
+    preg_match_all('/file: "([a-z-]+)",\n(\s+single: true,)?/', File::get(resource_path('js/Components/Site/Work.jsx')), $screens, PREG_SET_ORDER);
+    expect($screens)->not->toBeEmpty();
+
+    foreach ($screens as $screen) {
+        expect(public_path("images/work/{$screen[1]}.webp"))->toBeFile();
+        if (! isset($screen[2])) {
+            expect(public_path("images/work/{$screen[1]}-1000.webp"))->toBeFile();
+        }
+    }
 });

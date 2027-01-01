@@ -10,11 +10,16 @@ import { customerDisplay, productBySlug, products, smsUses } from "@/data/produc
 
 const media = {
     teleconic: {
-        hero: ["teleconic-studio", "Teleconic's vendor workspace on a MacBook, beside an iPhone showing a customer's account."],
+        hero: ["teleconic-workspace", "Teleconic's vendor workspace on a MacBook, beside an iPhone showing a customer's account."],
         focus: "100%",
         close: true,
         story: ["teleconic-owner", "A shop owner holds out an iPhone showing their Teleconic account."],
         screen: "See how your business is doing",
+        report: {
+            name: "teleconic-editor",
+            title: "Change it and see it straight away",
+            text: "Pick your logo and colours with a preview beside you, in phone or computer size. Customers keep seeing the old version until you publish.",
+        },
     },
     "bulk-sms": {
         hero: ["sms-studio", "A hand holding a phone that shows messages from a salon's own sender name."],
@@ -84,8 +89,6 @@ export default function ProductShow({ slug }) {
     const product = productBySlug[slug];
     const { hero, focus, close, story, screen, report } = media[slug];
     const Extra = extras[slug];
-    // Teleconic ecommerce isn't open yet, so it comes after everything Teleconic does today.
-    const upcoming = slug === "teleconic";
     const others = products.filter((other) => other.slug !== slug);
 
     return (
@@ -128,7 +131,7 @@ export default function ProductShow({ slug }) {
                 </div>
             </section>
 
-            {!upcoming && <Extra />}
+            <Extra />
 
             <section className="wrap pt-16 md:pt-24">
                 <h2 className="title-lg">{screen}</h2>
@@ -158,8 +161,6 @@ export default function ProductShow({ slug }) {
                     <div data-reveal="rise"><Screen name={report.name} className="mt-8 md:mt-10" imageClassName="border border-line" /></div>
                 </section>
             )}
-
-            {upcoming && <Extra />}
 
             <section className={`tone-fill tone-${product.tone}`}>
                 <div className="wrap py-16 md:py-24">

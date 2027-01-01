@@ -19,7 +19,7 @@ const promises = [
     ["You know the price first", "We agree what's included and what it costs before we start building."],
     ["You see it early", "You look at work in progress and give feedback while changes are still easy."],
     ["You aren't left alone at launch", "We show your team how to use it and agree how it will be looked after."],
-    ["You hear what isn't ready", "Omni-Zed is in early access and Teleconic ecommerce hasn't opened, so that's what we call them."],
+    ["You hear what isn't ready", "Omni-Zed is in early access and Teleconic's online shop is turned on by request, so that's what we tell you."],
 ];
 
 export default function About() {
