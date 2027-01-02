@@ -1,3 +1,710 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@font-face {
+  font-family: 'Red Hat Display';
+  src: url('../fonts/red-hat-display.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('../fonts/red-hat-text.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans:
+    'Red Hat Text', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-display: 'Red Hat Display', 'Red Hat Text', ui-sans-serif, sans-serif;
+
+  /* Purple and pink come from the logo. Each product owns one of the three brand colours. */
+  --color-purple-brand: #4a0082;
+  --color-pink-brand: #f7186a;
+  --color-pink-deep: #d60f58;
+  --color-yellow-brand: #ffda44;
+  --color-amber-brand: #ffb60a;
+  --color-ink: #1c0633;
+  --color-ink-soft: #57496a;
+  --color-lilac: #f4eefa;
+  --color-line: #e2d8ec;
+
+  --breakpoint-xs: 26rem;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v4 dropped the pointer cursor on buttons. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .site {
+    color: var(--color-ink);
+    background: #fff;
+    overflow-x: clip;
+  }
+
+  .site :focus-visible {
+    outline: 3px solid var(--focus, var(--color-pink-brand));
+    outline-offset: 3px;
+  }
+
+  /* Focus moved by script, not by the visitor. */
+  .site [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  .site ::selection {
+    background: var(--color-yellow-brand);
+    color: var(--color-ink);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .title-xl,
+  .title-lg,
+  .title-md {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  .title-xl {
+    font-size: clamp(2.6rem, 6.4vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .title-lg {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+  }
+
+  .title-md {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+
+  .lede {
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.375rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-align: center;
+    transition:
+      background-color 150ms,
+      color 150ms,
+      scale 150ms;
+  }
+
+  .btn-primary {
+    background: var(--color-purple-brand);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-ink);
+  }
+  .btn-quiet {
+    box-shadow: inset 0 0 0 2px currentcolor;
+  }
+  .btn-quiet:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-white:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  /* White is too faint against the yellow. */
+  .tone-yellow.tone-fill .btn-white {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .tone-yellow.tone-fill .btn-white:hover {
+    background: var(--color-purple-brand);
+  }
+
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  /* A link standing on its own gets a finger-sized target. */
+  .tap {
+    display: inline-block;
+    padding-block: 0.625rem;
+  }
+
+  /* One colour per product, inherited by everything inside. */
+  .tone-ink {
+    --tone: var(--color-ink);
+    --on-tone: #fff;
+    --on-tone-soft: #cbbcdb;
+    --focus: var(--color-yellow-brand);
+  }
+  .tone-purple {
+    --tone: var(--color-purple-brand);
+    --on-tone: #fff;
+    --on-tone-soft: #e2cff2;
+    --focus: var(--color-yellow-brand);
+  }
+  .tone-pink {
+    --tone: var(--color-pink-deep);
+    --on-tone: #fff;
+    --on-tone-soft: #fff;
+    --focus: var(--color-ink);
+  }
+  .tone-yellow {
+    --tone: var(--color-yellow-brand);
+    --on-tone: var(--color-ink);
+    --on-tone-soft: #4b3a1a;
+    --focus: var(--color-purple-brand);
+  }
+  .tone-fill {
+    background: var(--tone);
+    color: var(--on-tone);
+  }
+
+  .hero-slide {
+    grid-area: 1 / 1;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 400ms,
+      visibility 400ms;
+  }
+  .hero-slide[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
+  }
+  .hero-photo {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 0 100%);
+  }
+  .hero-photo img {
+    object-position: var(--photo-x, 50%) 50%;
+    scale: 1.05;
+    transition: scale 1000ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .hero-slide[data-active='true'] .hero-photo img {
+    scale: 1;
+  }
+  /* `scale` is already used by the zoom above, and Tailwind's flip uses it too. */
+  .hero-photo img.mirror {
+    transform: scaleX(-1);
+  }
+  .hero-text {
+    padding-block: 1.75rem 2.75rem;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 4.6vw, 4.125rem);
+  }
+  .hero-progress {
+    transform-origin: left;
+    animation: hero-progress linear both;
+  }
+  @keyframes hero-progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .hero-photo {
+      aspect-ratio: 2 / 1;
+    }
+  }
+  @media (min-width: 64rem) {
+    .hero-slide {
+      --height: clamp(28rem, min(calc(100dvh - 10.5rem), 48vw), 46rem);
+      grid-template-rows: minmax(var(--height), auto);
+      align-items: center;
+    }
+    .hero-photo {
+      --lean: calc(var(--height) * 0.375);
+      position: absolute;
+      inset: 0 0 0 auto;
+      /* Leaves at least 2rem between the headline and the slanted edge, whatever the window's shape. */
+      width: min(60%, calc(50vw + 10rem));
+      aspect-ratio: auto;
+      clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .hero-text {
+      position: relative;
+      pointer-events: none;
+    }
+    .hero-text > * {
+      pointer-events: auto;
+    }
+  }
+
+  /* Home page products: the photo's backdrop matches the panel, so its edge fades into it. */
+  .product-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-photo {
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    mask: linear-gradient(#000 82%, transparent);
+  }
+  .product-text {
+    padding: 0.5rem clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+  @media (min-width: 64rem) {
+    .product-panel-wide {
+      min-height: 38rem;
+      justify-content: center;
+    }
+    .product-panel-wide .product-photo {
+      position: absolute;
+      inset: 50% 0 auto auto;
+      translate: 0 -50%;
+      width: 68%;
+      aspect-ratio: 3 / 2;
+      mask:
+        linear-gradient(90deg, transparent, #000 16%),
+        linear-gradient(transparent, #000 16%, #000 84%, transparent);
+      mask-composite: intersect;
+    }
+    .product-panel-wide .product-text {
+      position: relative;
+      width: 42%;
+      padding-block: 2.5rem;
+    }
+  }
+
+  /* A photo that runs to the right edge of the page, cut on the logo's slant. */
+  .edge-photo {
+    position: relative;
+  }
+  .edge-photo-image {
+    aspect-ratio: 3 / 2;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 0 100%);
+  }
+  @media (min-width: 64rem) {
+    .edge-photo-image {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 60%;
+      aspect-ratio: auto;
+      clip-path: polygon(15rem 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .edge-photo-image img {
+      object-position: 100% 50%;
+    }
+  }
+
+  /* Three photos cut as parallel strokes on the logo's slant, with a narrow gap between them. */
+  .logo-strokes {
+    --lean: 40%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: clamp(17rem, 62vw, 33rem);
+  }
+  .logo-strokes > div {
+    width: 130%;
+    overflow: hidden;
+    clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%);
+  }
+  .logo-strokes > div:nth-child(2) {
+    margin-left: -15%;
+  }
+  .logo-strokes > div:nth-child(3) {
+    margin-left: -30%;
+  }
+  @media (min-width: 64rem) {
+    .logo-strokes {
+      height: clamp(26rem, 38vw, 33rem);
+    }
+  }
+
+  /* The Teleconic photo has empty space on its left. Close in where the frame is small. */
+  .product-panel-wide .product-photo img {
+    scale: 1.35;
+    transform-origin: 100% 60%;
+  }
+  @media (min-width: 64rem) {
+    .product-panel-wide .product-photo img {
+      scale: 1.2;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .hero-slide[data-active='true'] .hero-photo-close.hero-photo img {
+      scale: 1.35;
+      transform-origin: 100% 60%;
+    }
+  }
+
+  /* The purple side of the contact page, cut on the logo's slant. */
+  .contact-side {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .contact-side {
+      display: block;
+      right: auto;
+      width: calc(50% - 3rem);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 9rem) 100%, 0 100%);
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .contact-top .tone-purple {
+      margin-inline: calc(clamp(1.25rem, 4vw, 3rem) * -1);
+      padding: 2.25rem clamp(1.25rem, 4vw, 3rem) 4rem;
+      background: var(--color-purple-brand);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 0 100%);
+    }
+  }
+
+  .reply-choice {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.5rem;
+    border: 1.5px solid #8d7fa0;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  @media (min-width: 40rem) {
+    .reply-choice {
+      flex-direction: row;
+    }
+  }
+  .reply-choice:hover {
+    background: var(--color-lilac);
+  }
+  .reply-choice:has(:checked) {
+    border-color: var(--color-purple-brand);
+    background: var(--color-purple-brand);
+    color: #fff;
+  }
+  .reply-choice:has(:focus-visible) {
+    outline: 3px solid var(--color-pink-brand);
+    outline-offset: 3px;
+  }
+
+  .field {
+    width: 100%;
+    border: 1.5px solid #8d7fa0;
+    border-radius: 0.5rem;
+    background-color: #fff;
+    color: var(--color-ink);
+    padding: 0.7rem 0.875rem;
+    font-size: 1rem;
+  }
+  select.field {
+    padding-right: 2.5rem;
+  }
+  .field:focus {
+    border-color: var(--color-purple-brand);
+    box-shadow: 0 0 0 1px var(--color-purple-brand);
+  }
+  .field[aria-invalid='true'] {
+    border-color: #b00f3f;
+    box-shadow: 0 0 0 1px #b00f3f;
+  }
+
+  /*
+    Motion. Photos open along the logo's slant, lists arrive one after another and step lines draw.
+    `data-wait` and `data-shown` are set by resources/js/lib/reveal.js.
+  */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1.75rem;
+    }
+  }
+  @keyframes wipe {
+    from {
+      clip-path: var(--closed);
+    }
+  }
+  @keyframes draw {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes stroke {
+    from {
+      opacity: 0;
+      translate: var(--from-x) var(--from-y);
+    }
+  }
+  .site {
+    --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  @media screen {
+    [data-wait]:is([data-reveal='rise'], [data-reveal='wipe']),
+    [data-wait]:is([data-reveal='each'], [data-reveal='lines']) > * {
+      opacity: 0;
+    }
+  }
+  [data-shown][data-reveal='rise'],
+  [data-shown]:is([data-reveal='each'], [data-reveal='lines']) > * {
+    animation: rise 650ms var(--ease) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+  [data-shown][data-reveal='wipe'] {
+    animation: wipe 1000ms var(--ease) backwards;
+  }
+  [data-reveal] > :nth-child(2) {
+    --delay: 90ms;
+  }
+  [data-reveal] > :nth-child(3) {
+    --delay: 180ms;
+  }
+  [data-reveal] > :nth-child(4) {
+    --delay: 270ms;
+  }
+  [data-reveal] > :nth-child(n + 5) {
+    --delay: 360ms;
+  }
+
+  .arrive {
+    animation: rise 500ms var(--ease);
+  }
+
+  .step-line {
+    position: relative;
+  }
+  .step-line::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--line, currentcolor);
+    transform-origin: left;
+  }
+  [data-shown] > .step-line::before {
+    animation: draw 700ms var(--ease) backwards;
+    animation-delay: calc(var(--delay, 0ms) * 2 + 150ms);
+  }
+
+  .hero-photo,
+  .edge-photo-image {
+    --closed: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  .hero-slide[data-active='true'] .hero-photo {
+    animation: wipe 650ms var(--ease) backwards;
+  }
+  @media (min-width: 64rem) {
+    .hero-photo {
+      --closed: polygon(calc(100% + var(--lean)) 0, 100% 0, 100% 100%, 100% 100%);
+    }
+    .edge-photo-image {
+      --closed: polygon(calc(100% + 15rem) 0, 100% 0, 100% 100%, 100% 100%);
+    }
+  }
+  .hero-slides[data-moved='true'] [data-active='true'] .hero-text > div > * {
+    animation: rise 450ms var(--ease) 100ms backwards;
+  }
+  .hero-slides[data-moved='true'] [data-active='true'] .hero-text > div > :nth-child(2) {
+    animation-delay: 160ms;
+  }
+  .hero-slides[data-moved='true'] [data-active='true'] .hero-text > div > :nth-child(n + 3) {
+    animation-delay: 220ms;
+  }
+
+  /* Each stroke slides in along its own slant, from alternate ends. */
+  .logo-strokes > div {
+    --from-x: 1.5rem;
+    --from-y: -6rem;
+    animation: stroke 900ms var(--ease) backwards;
+  }
+  .logo-strokes > div:nth-child(2) {
+    --from-x: -1.5rem;
+    --from-y: 6rem;
+    animation-delay: 110ms;
+  }
+  .logo-strokes > div:nth-child(3) {
+    animation-delay: 220ms;
+  }
+
+  /*
+    Menus. `hidden` applies at once, so links in a closing menu can't be reached. The browser keeps
+    drawing it until `display` finishes its transition. Switching is in resources/js/lib/menuMotion.js.
+  */
+  .menu-panel {
+    transform-origin: 80% 0;
+    transition:
+      opacity 180ms var(--ease),
+      translate 220ms var(--ease),
+      scale 220ms var(--ease),
+      display 280ms allow-discrete;
+  }
+  .menu-panel:not([hidden]) {
+    z-index: 1;
+  }
+  .menu-panel[hidden] {
+    opacity: 0;
+    translate: 0 -0.5rem;
+    scale: 0.98;
+  }
+  .menu-sheet {
+    clip-path: inset(0 0 -3rem);
+    transition:
+      clip-path 320ms var(--ease),
+      display 320ms allow-discrete;
+  }
+  .menu-sheet[hidden] {
+    clip-path: inset(0 0 100%);
+  }
+  @starting-style {
+    .menu-panel:not([hidden]) {
+      opacity: 0;
+      translate: 0 -0.5rem;
+      scale: 0.98;
+    }
+    .menu-sheet:not([hidden]) {
+      clip-path: inset(0 0 100%);
+    }
+  }
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      translate: var(--item-from, 0 -0.5rem);
+    }
+  }
+  :is(.menu-panel, .menu-sheet) li {
+    animation: menu-item 260ms var(--ease) calc(var(--place, 0) * 28ms) backwards;
+  }
+  :is(.menu-panel, .menu-sheet) li:nth-child(2) {
+    --place: 1;
+  }
+  :is(.menu-panel, .menu-sheet) li:nth-child(3) {
+    --place: 2;
+  }
+  :is(.menu-panel, .menu-sheet) li:nth-child(4) {
+    --place: 3;
+  }
+  :is(.menu-panel, .menu-sheet) li:nth-child(n + 5) {
+    --place: 4;
+  }
+  .menu-word {
+    display: inline-block;
+    animation: menu-item 200ms var(--ease);
+  }
+
+  .service-icon {
+    transition: scale 250ms var(--ease);
+  }
+  .group:hover .service-icon {
+    scale: 1.1;
+  }
+  .btn:active {
+    scale: 0.97;
+  }
+
+  /* Browsers that can't animate to an automatic height open the answer at once. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+    .faq::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 280ms var(--ease),
+        content-visibility 280ms allow-discrete;
+    }
+    .faq[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site ::details-content {
+      transition-duration: 0.01ms !important;
+    }
+    .site *,
+    .site *::before,
+    .site *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+    }
+  }
+}

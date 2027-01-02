@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Apharcad Technology'),
+    'name' => env('APP_NAME', 'Apharcad Technologies'),
 
     /*
     |--------------------------------------------------------------------------

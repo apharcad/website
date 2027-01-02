@@ -1,0 +1,128 @@
+name: Release Apharcad production
+
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Production operation
+        type: choice
+        options: [deploy, stage, migrate, rollback]
+        default: deploy
+      release_id:
+        description: Retained release ID for rollback
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apharcad-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/production' && inputs.operation != 'rollback'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, mbstring, xml, curl
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies and build
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Test and package the checked commit
+        run: |
+          php artisan test --compact
+          rm -rf vendor
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress
+          bash deploy/package-release.sh "$GITHUB_SHA" "$RUNNER_TEMP/apharcad.tar.gz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apharcad-${{ github.run_id }}
+          path: ${{ runner.temp }}/apharcad.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 7
+
+  release:
+    needs: build
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/production' &&
+          (needs.build.result == 'success' ||
+           (inputs.operation == 'rollback' && needs.build.result == 'skipped')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.operation != 'rollback'
+        with:
+          name: apharcad-${{ github.run_id }}
+          path: ${{ runner.temp }}
+      - name: Stream the release to Apharcad
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPERATION: ${{ inputs.operation || 'deploy' }}
+          ROLLBACK_ID: ${{ inputs.release_id }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_ENABLED: ${{ vars.DEPLOY_ENABLED }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_HOST" =~ ^[A-Za-z0-9.-]+$ && -n "$DEPLOY_SSH_KEY" && -n "$DEPLOY_KNOWN_HOSTS" ]] ||
+            { echo 'Configure DEPLOY_HOST, DEPLOY_SSH_KEY and DEPLOY_KNOWN_HOSTS in production.' >&2; exit 1; }
+          if [[ "$DEPLOY_ENABLED" != true ]]; then
+            case "$OPERATION" in
+              deploy) OPERATION=stage; echo 'Production activation is disabled. Staging only.' ;;
+              stage) ;;
+              *) echo 'Enable DEPLOY_ENABLED before running migrations or rolling back.' >&2; exit 1 ;;
+            esac
+          fi
+
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          chmod 700 "$ssh_dir"
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/key")
+          (umask 077; printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ssh_dir/known_hosts")
+          ssh_args=(-T -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes
+            -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts"
+            -o GlobalKnownHostsFile=/dev/null -o ConnectTimeout=15 -o ServerAliveInterval=15)
+          target="apharcad-deploy@$DEPLOY_HOST"
+
+          case "$OPERATION" in
+            rollback)
+              [[ "$ROLLBACK_ID" =~ ^[a-f0-9]{40}(-[0-9]+-[0-9]+)?$ ]]
+              printf 'rollback %s\n' "$ROLLBACK_ID" | ssh "${ssh_args[@]}" "$target"
+              ;;
+            deploy|stage|migrate)
+              [[ -z "$ROLLBACK_ID" ]] || { echo 'Use release_id only for rollback.' >&2; exit 1; }
+              bundle="$RUNNER_TEMP/apharcad.tar.gz"
+              read -r checksum _ < <(sha256sum "$bundle")
+              head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/production" --jq '.object.sha')
+              [[ "$head_sha" == "$GITHUB_SHA" ]] ||
+                { echo 'A newer production commit is available. Start a run for that commit.' >&2; exit 1; }
+              release_id="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+              { printf '%s %s %s\n' "$OPERATION" "$release_id" "$checksum"; cat "$bundle"; } |
+                ssh "${ssh_args[@]}" "$target"
+              ;;
+            *) exit 1 ;;
+          esac

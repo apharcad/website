@@ -15,6 +15,16 @@ class HandleInertiaRequests extends Middleware
     protected $rootView = 'app';
 
     /**
+     * Account pages build links with Ziggy, which only exists in the browser.
+     *
+     * @var array<int, string>
+     */
+    protected $withoutSsr = [
+        'login', 'register', 'forgot-password', 'reset-password/*',
+        'verify-email', 'confirm-password', 'dashboard', 'profile',
+    ];
+
+    /**
      * Determine the current asset version.
      */
     public function version(Request $request): ?string
@@ -34,6 +44,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'contact' => config('site.contact'),
         ];
     }
 }
